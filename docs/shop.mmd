@@ -1,0 +1,164 @@
+classDiagram
+    direction TB
+    class Console {
+        +executeLine(shop, chain, line) string
+        +runConsole() int
+    }
+    class CommandHandler {
+        <<abstract>>
+        -next_ : unique_ptr~CommandHandler~
+        +setNext(next) CommandHandler&
+        +handle(tokens) unique_ptr~Command~
+        #tryCreate(tokens)* unique_ptr~Command~
+    }
+    class ProductCommandHandler
+    class OrderCommandHandler
+    class InfoCommandHandler
+    class Command {
+        <<interface>>
+        +execute(shop)* string
+        +getName()* string
+    }
+    class ProductCommands {
+        AddProduct RemoveProduct SetPrice
+        ChangeStock TransferProduct UseWarehouse
+        CopyWarehouse ShowProducts
+    }
+    class OrderCommands {
+        CreateOrder ConfirmPayment ShipOrder
+        ConfirmDelivery CancelOrder ShowOrders
+    }
+    class InfoCommands {
+        ShowStatistics ShowSettings
+        SetRegion Help
+    }
+    class ShopFacade {
+        -main_ : Warehouse
+        -second_ : Warehouse
+        -manager_ : OrderManager
+        -mediator_ : OrderMediator
+        -factories_ : map
+        -deliveries_ : map
+        -discounts_ : map
+        +execute(command) string
+        +addProduct(type, name, Price, Quantity, Weight) int
+        +createOrder(customer, region, lines, delivery, discount) int
+        +confirmPayment(id)
+        +shipOrder(id)
+        +cancelOrder(id)
+    }
+    class OrderMediator {
+        -warehouse_ : Warehouse&
+        -manager_ : OrderManager&
+        -reservations_ : unordered_map
+        +placeOrder(...) Order&
+        +confirmPayment(id)
+        +shipOrder(id)
+        +confirmDelivery(id)
+        +cancelOrder(id)
+    }
+    class Warehouse {
+        -products_ : vector~unique_ptr~Product~~
+        +addProduct(product)
+        +removeById(id) bool
+        +findById(id) Product*
+        +hasReservations() bool
+        +begin() WarehouseIterator
+    }
+    class Product {
+        <<abstract>>
+        -price_ : Price
+        -quantity_ : Quantity
+        -reserved_ : Quantity
+        -weight_ : Weight
+        +getAvailable() int
+        +reserve(n)
+        +releaseReserve(n)
+        +writeOffReserved(n)
+        +clone()* unique_ptr~Product~
+    }
+    class ProductFactory {
+        <<interface>>
+        +createProduct(id, name, Price, Quantity, Weight)*
+    }
+    class OrderManager {
+        -orders_ : vector~unique_ptr~Order~~
+        -turnover_ : Price
+        +prepareOrder(customer, region) unique_ptr~Order~
+        +registerOrder(order) Order&
+        +updateStatus(id, status)
+        +onOrderEvent(event)
+    }
+    class Order {
+        -items_ : vector~shared_ptr~OrderItem~~
+        -status_ : OrderStatus
+        -paidAmount_ : Price
+        +getTotalPrice() Price
+        +setStatus(status)
+    }
+    class OrderItem {
+        -productId_ : int
+        -quantity_ : Quantity
+        -unitPrice_ : Price
+        -type_ : shared_ptr~ProductType~
+    }
+    class ProductType {
+        -static pool_
+        -name_ : string
+        -category_ : string
+        -unitWeight_ : Weight
+    }
+    class Delivery {
+        <<interface>>
+        +getCost(order)* Price
+        +isAvailable(order)* bool
+    }
+    class DeliveryProxy {
+        -regions_ : vector~string~
+        -cache_ : unordered_map
+        +setRegionServed(region, served)
+    }
+    class Discount {
+        <<interface>>
+        +apply(order)*
+    }
+    class IObserver {
+        <<interface>>
+        +onOrderEvent(event)*
+    }
+    class IObservable {
+        +subscribe(observer)
+        +notify(event)
+    }
+
+    Console ..> CommandHandler : tokens
+    Console ..> ShopFacade : execute command
+    CommandHandler o-- CommandHandler : next_
+    CommandHandler <|-- ProductCommandHandler
+    CommandHandler <|-- OrderCommandHandler
+    CommandHandler <|-- InfoCommandHandler
+    CommandHandler ..> Command : creates
+    Command <|.. ProductCommands
+    Command <|.. OrderCommands
+    Command <|.. InfoCommands
+    Command ..> ShopFacade : receiver
+    ShopFacade *-- Warehouse
+    ShopFacade *-- OrderManager
+    ShopFacade *-- OrderMediator
+    ShopFacade o-- ProductFactory
+    ShopFacade o-- Delivery
+    ShopFacade o-- Discount
+    OrderMediator --> Warehouse : reserve write off release
+    OrderMediator --> OrderManager : prepare register status
+    OrderMediator ..> Delivery : check before ship
+    Warehouse *-- Product
+    ProductFactory ..> Product : creates
+    OrderManager *-- Order
+    IObserver <|.. OrderManager
+    IObservable <|-- Order
+    Order *-- OrderItem
+    OrderItem --> ProductType : shared
+    Order o-- Delivery
+    Delivery <|.. DeliveryProxy
+    DeliveryProxy o-- Delivery : realDelivery_
+    Order ..> Discount : apply

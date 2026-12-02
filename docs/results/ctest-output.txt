@@ -1,0 +1,8 @@
+ctest в этой проверке не запускался: на машине проверки нет cmake и нет сети для установки
+Те же два теста выполнены напрямую после сборки g++ -std=c++17 -Wall -Wextra -Wpedantic тем же списком файлов, что в CMakeLists.txt
+
+shop_tests                 exit 0   31/31 tests passed
+shop_demo_smoke --demo     exit 0   PASS_REGULAR_EXPRESSION совпало
+
+Дополнительно сборка с -fsanitize=address,undefined: shop_tests и shop_demo --demo без сообщений санитайзеров
+На своей машине: ./start test

@@ -1,0 +1,63 @@
+digraph logging {
+    // диаграмма классов подсистемы журнала работы 4
+    graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.55, bgcolor="white"];
+    node  [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#f7f7f7", color="#555555"];
+    edge  [fontname="Helvetica", fontsize=9, color="#444444"];
+
+    LogEvent [label="{LogEvent|timestamp : string (ISO)\llevel : LogLevel\lsource : string\lmessage : string\l|+getCurrentTimestamp() : string\l+getDisplayTimestamp() : string\l}"];
+    LogLevel [label="{«enum» LogLevel|INFO WARNING ERROR ALERT\l}"];
+
+    ILogger [fillcolor="#e8f0fe", label="{«interface» ILogger|+log(LogEvent)\l+setFormatter(unique_ptr\<ILogFormatter\>)\l+write(line)\l+isEnabled() : bool\l+getName() : string\l}"];
+    FormattedLogger [label="{«abstract» FormattedLogger|#formatter_ : unique_ptr\<ILogFormatter\>\l|+log(e) = write(formatter_-\>format(e))\l}"];
+    ConsoleLogger [label="{ConsoleLogger|-output_ : ostream& (cout)\l}"];
+    FileLogger [label="{FileLogger|-path_ : string\l-file_ : ofstream  (RAII)\l|copy = delete\l+getOpenFileCount() : int\l}"];
+    NullLogger [label="{NullLogger|ничего не пишет\lisEnabled() = false\l}"];
+    LoggingProxy [fillcolor="#fde8e8", label="{LoggingProxy|-currentLogger_ : unique_ptr\<ILogger\>\l-formatter_ : unique_ptr\<ILogFormatter\>\l-failedWrites_ : size_t\l|+log(e): format один раз, write\l+setLogger(unique_ptr\<ILogger\>)\l+setFormatter(unique_ptr\<ILogFormatter\>)\l+setLoggerFromString(type, arg)\l+setFormatterFromString(type)\l}"];
+
+    ILogFormatter [fillcolor="#e8f6e8", label="{«interface» ILogFormatter (адаптер)|+format(LogEvent) : string\l+getName() : string\l}"];
+    TextFormatter [label="{TextFormatter|[ts] [LEVEL] [SRC] msg\l}"];
+    JsonFormatter [label="{JsonFormatter|\{\"timestamp\":..\} + escape\l}"];
+    CsvFormatter [label="{CsvFormatter|ts;LEVEL;SRC;msg\l; и \\n -\> пробел\l}"];
+    createFormatter [shape=note, fillcolor="#ffffff", label="createFormatter(type)\nфабричный метод"];
+
+    ShopFacade [fillcolor="#fff4d6", label="{ShopFacade|-logger_ : shared_ptr\<LoggingProxy\>\l|+processInput(line)  USER\l+execute(cmd)  ошибки -\> ErrorHandler\l+setLogger / setLogFormat\l}"];
+    Chain [fillcolor="#fff4d6", label="{LoggingCommandHandler|set_logger, set_format\l}"];
+    OrderManager [fillcolor="#fff4d6", label="{OrderManager|ORDER: создание и смена статуса\l}"];
+    Warehouse [fillcolor="#fff4d6", label="{Warehouse|WAREHOUSE: приход, отгрузка,\lперемещение, списание\l}"];
+    PriceManager [fillcolor="#fff4d6", label="{PriceManager|PRICE: old -\> new, user\l}"];
+    ErrorHandler [fillcolor="#fff4d6", label="{ErrorHandler|ERROR: reportError(context, msg)\l}"];
+    Operators [shape=note, fillcolor="#ffffff", label="operator\<\< для Product, Order, Warehouse\ntoLogString(obj) -\> текст сообщения"];
+
+    {rank=same; ILogger; ILogFormatter;}
+
+    edge [arrowhead=empty];
+    FormattedLogger -> ILogger;
+    NullLogger -> ILogger;
+    LoggingProxy -> ILogger;
+    ConsoleLogger -> FormattedLogger;
+    FileLogger -> FormattedLogger;
+    TextFormatter -> ILogFormatter;
+    JsonFormatter -> ILogFormatter;
+    CsvFormatter -> ILogFormatter;
+
+    edge [arrowhead=diamond, arrowtail=none, dir=back, style=solid];
+    LoggingProxy -> ILogger [dir=forward, arrowhead=vee, label=" владеет currentLogger_", constraint=false];
+    LoggingProxy -> ILogFormatter [dir=forward, arrowhead=vee, label=" владеет formatter_"];
+    FormattedLogger -> ILogFormatter [dir=forward, arrowhead=vee, style=dashed, label=" свой formatter_"];
+
+    edge [dir=forward, arrowhead=vee, style=dashed, label=""];
+    ILogger -> LogEvent [label=" принимает"];
+    ILogFormatter -> LogEvent;
+    LogEvent -> LogLevel;
+    createFormatter -> ILogFormatter;
+
+    edge [style=solid, arrowhead=odiamond, dir=forward];
+    ShopFacade -> LoggingProxy [label=" shared_ptr"];
+    OrderManager -> LoggingProxy [label=" shared_ptr\<ILogger\>"];
+    Warehouse -> LoggingProxy;
+    PriceManager -> LoggingProxy;
+    ErrorHandler -> LoggingProxy;
+    Chain -> ShopFacade [arrowhead=vee, style=dashed, label=" вызывает"];
+    Warehouse -> Operators [arrowhead=vee, style=dotted];
+    OrderManager -> Operators [arrowhead=vee, style=dotted];
+}

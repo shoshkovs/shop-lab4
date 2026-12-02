@@ -1,0 +1,764 @@
+Lab 1 scenario 1: factories and iterator
+[FACTORY] create Smartphone: Smartphone
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Smartphone
+[FACTORY] create Laptop: Laptop
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Laptop
+[FACTORY] create TShirt: T-Shirt
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: T-Shirt
+[FACTORY] create Jacket: Jacket
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Jacket
+[FACTORY] create Milk: Milk
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Milk
+[FACTORY] create Bread: Bread
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Bread
+  Smartphone | id=1 | name=Smartphone | price=800.00 | quantity=5 | reserved=0 | weight=0.2
+  Laptop | id=2 | name=Laptop | price=1500.00 | quantity=3 | reserved=0 | weight=1.7
+  TShirt | id=3 | name=T-Shirt | price=40.00 | quantity=10 | reserved=0 | weight=0.3
+  Jacket | id=4 | name=Jacket | price=120.00 | quantity=6 | reserved=0 | weight=0.9
+  Milk | id=5 | name=Milk | price=3.00 | quantity=20 | reserved=0 | weight=1
+  Bread | id=6 | name=Bread | price=2.00 | quantity=15 | reserved=0 | weight=0.5
+Lab 1 scenario 2: deep copy
+[FACTORY] create Smartphone: Phone
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Phone
+[WAREHOUSE] copy constructor: success
+[WAREHOUSE] find by id: found
+[PRODUCT] change quantity: Phone
+[WAREHOUSE] find by id: found
+[PRODUCT] set price: Phone
+  Original: [WAREHOUSE] find by id: found
+Smartphone | id=10 | name=Phone | price=700.00 | quantity=4 | reserved=0 | weight=0.2
+  Copy:     [WAREHOUSE] find by id: found
+Smartphone | id=10 | name=Phone | price=750.00 | quantity=7 | reserved=0 | weight=0.2
+Lab 1 scenario 3: move constructor
+[FACTORY] create Laptop: Laptop
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Laptop
+[WAREHOUSE] move constructor: success
+  Source size: 0
+  Moved size: 1
+Lab 1 scenario 4: search and removal
+[FACTORY] create Smartphone: Phone
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Phone
+[FACTORY] create Laptop: Laptop
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Laptop
+[FACTORY] create Bread: Bread
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Bread
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by category: 2
+[WAREHOUSE] find by price: 1
+  Found by ID: Laptop
+  Electronics: 2
+  Products with price 2.00: 1
+[WAREHOUSE] remove by id: 31
+[WAREHOUSE] remove by index: 0
+  Size after removal: 1
+Lab 1 scenario 5: product transfer
+[FACTORY] create Milk: Milk
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Milk
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: not found
+[PRODUCT] transfer: Milk
+[PRODUCT] change quantity: Milk
+[PRODUCT] set price: Milk
+  First warehouse size: 0
+  Second warehouse: Milk | id=40 | name=Milk | price=4.00 | quantity=8 | reserved=0 | weight=1
+Lab 2 scenario 1: create order and apply percent discount
+[ORDER] add item: Book
+[ORDER] add item: Laptop
+[MANAGER] create order: 1 for Anna
+  Before: Order 1 | Anna | pending | items=2 | weight=3 | goods=61600.00 | total=61600.00 | bonus=0.00
+[DISCOUNT] apply: Percent 10%
+  After:  Order 1 | Anna | pending | items=2 | weight=3 | goods=55440.00 | total=55440.00 | bonus=0.00
+Lab 2 scenario 2: choose delivery through proxy
+[ORDER] add item: Dumbbell
+[MANAGER] create order: 1 for Boris
+  Weight: 12 kg
+[DELIVERY] Post available: too heavy
+  Post rejected: Post is not available for this order
+[DELIVERY] Courier available: yes
+[DELIVERY] assign: Courier
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: miss
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+  Courier 1-2 days: Order 1 | Boris | pending | items=1 | weight=12 | goods=6000.00 | Courier 500.00 | total=6500.00 | bonus=0.00
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+  Cost requests: 3, real calculations: 1
+[ORDER] add item: Book
+[MANAGER] create order: 2 for Boris
+[DELIVERY] Courier available: no service in Vladivostok
+  Courier to Vladivostok: no
+Lab 2 scenario 3: status change notifies manager
+[ORDER] add item: Book
+[MANAGER] create order: 1 for Vera
+[DELIVERY] assign: Pickup
+  Turnover before: 0.00
+[ORDER] status: pending -> paid
+[MANAGER] order 1: pending -> paid, turnover 2400.00, active 1
+  Turnover after paid: 2400.00
+[ORDER] status: paid -> shipped
+[MANAGER] order 1: paid -> shipped, turnover 2400.00, active 1
+[ORDER] status: shipped -> delivered
+[MANAGER] order 1: shipped -> delivered, turnover 2400.00, active 0
+  Active orders of Vera: 0
+  Order 1 | Vera | delivered | items=1 | weight=1.5 | goods=2400.00 | Pickup 0.00 | total=2400.00 | bonus=0.00
+Lab 2 scenario 4: several discounts on one order
+[ORDER] add item: Book
+[MANAGER] create order: 1 for Gleb
+[DELIVERY] Courier available: yes
+[DELIVERY] assign: Courier
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: miss
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+  Before: Order 1 | Gleb | pending | items=1 | weight=2.5 | goods=4000.00 | Courier 500.00 | total=4500.00 | bonus=0.00
+[DISCOUNT] apply: Percent 10%
+[DISCOUNT] apply: Cashback 5%
+[DISCOUNT] apply: Free delivery
+[ORDER] add item: Mug
+[DISCOUNT] apply: Gift Mug
+  After:  Order 1 | Gleb | pending | items=2 | weight=2.8 | goods=3600.00 | Courier 0.00 | total=3600.00 | bonus=180.00
+  Applied: [Percent 10%] [Cashback 5%] [Free delivery] [Gift Mug]
+Lab 2 scenario 5: cancel order and free active limit
+[ORDER] add item: Book
+[MANAGER] create order: 1 for Dina
+[ORDER] add item: Mug
+[MANAGER] create order: 2 for Dina
+[DELIVERY] assign: Pickup
+[ORDER] status: pending -> paid
+[MANAGER] order 1: pending -> paid, turnover 800.00, active 2
+  Active: 2, turnover: 800.00
+[MANAGER] create order: limit for Dina
+  Third order rejected: Active order limit reached for Dina
+[ORDER] status: paid -> cancelled
+[MANAGER] order 1: paid -> cancelled, turnover 0.00, active 1
+  After cancel active: 1, turnover: 0.00
+[ORDER] add item: Book
+[MANAGER] create order: 3 for Dina
+[ORDER] add item: Mug
+[MANAGER] create order: 4 for Egor
+  Active: 2, customers: 2
+Scenario 1: product commands through chain, command and facade
+> add product Smartphone "Учебный телефон" 1000.00 3 0.2
+[FACADE] execute: add product
+[FACTORY] create Smartphone: Учебный телефон
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Учебный телефон
+[WAREHOUSE] find by id: found
+  Added product 1 to warehouse 1: Smartphone | id=1 | name=Учебный телефон | price=1000.00 | quantity=3 | reserved=0 | weight=0.2
+> add product milk Milk 89.90 20 1
+[FACADE] execute: add product
+[FACTORY] create Milk: Milk
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Milk
+[WAREHOUSE] find by id: found
+  Added product 2 to warehouse 1: Milk | id=2 | name=Milk | price=89.90 | quantity=20 | reserved=0 | weight=1
+> set price 2 95.5
+[FACADE] execute: set price
+[WAREHOUSE] find by id: found
+[PRODUCT] set price: Milk
+  Catalog price of product 2 is 95.50 RUB. Existing orders keep their price.
+> change stock 2 -5
+[FACADE] execute: change stock
+[WAREHOUSE] find by id: found
+[PRODUCT] change quantity: Milk
+[WAREHOUSE] find by id: found
+  Updated: Milk | id=2 | name=Milk | price=95.50 | quantity=15 | reserved=0 | weight=1
+> transfer product 2
+[FACADE] execute: transfer product
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: not found
+[PRODUCT] transfer: Milk
+  Transferred product 2 from warehouse 1 to warehouse 2.
+> show products
+[FACADE] execute: show products
+  Warehouse 1: 1 / 5 positions
+    Smartphone | id=1 | name=Учебный телефон | price=1000.00 | quantity=3 | reserved=0 | weight=0.2 | available=3
+> use warehouse 2
+[FACADE] execute: use warehouse
+  Active warehouse: 2.
+> show products
+[FACADE] execute: show products
+  Warehouse 2: 1 / 3 positions
+    Milk | id=2 | name=Milk | price=95.50 | quantity=15 | reserved=0 | weight=1 | available=15
+> remove product 2
+[FACADE] execute: remove product
+[WAREHOUSE] remove by id: 2
+  Removed product 2.
+> use warehouse 1
+[FACADE] execute: use warehouse
+  Active warehouse: 1.
+> copy warehouse
+[FACADE] execute: copy warehouse
+[WAREHOUSE] copy assignment: success
+  Warehouse 1 copied to warehouse 2 (stock only, without reservations).
+Scenario 2: reservation, price snapshot and payment once
+> add product Smartphone "Учебный телефон" 1000.00 3 0.2
+[FACADE] execute: add product
+[FACTORY] create Smartphone: Учебный телефон
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Учебный телефон
+[WAREHOUSE] find by id: found
+  Added product 1 to warehouse 1: Smartphone | id=1 | name=Учебный телефон | price=1000.00 | quantity=3 | reserved=0 | weight=0.2
+> create order "Анна" "Saint Petersburg" 1:2 courier
+[FACADE] execute: create order
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+[ORDER] add item: Учебный телефон
+[DELIVERY] Courier available: yes
+[DELIVERY] assign: Courier
+[WAREHOUSE] find by id: found
+[PRODUCT] reserve 2: Учебный телефон
+[MANAGER] create order: 1 for Анна
+[MEDIATOR] place order: 1 reserved 1 line(s)
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: miss
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+  Created order 1 (not paid)
+  Order 1 | Анна | pending | items=1 | weight=0.4 | goods=2000.00 | Courier 500.00 | total=2500.00 | bonus=0.00 | region=Saint Petersburg
+      product 1 | Учебный телефон x2 | unit price 1000.00 | weight 0.4
+      reserved in warehouse 1: yes
+> create order "Борис" "Moscow" 1:2 courier
+[FACADE] execute: create order
+[WAREHOUSE] find by id: found
+  Error: Not enough product 1: available 1, requested 2
+> set price 1 1500.00
+[FACADE] execute: set price
+[WAREHOUSE] find by id: found
+[PRODUCT] set price: Учебный телефон
+  Catalog price of product 1 is 1500.00 RUB. Existing orders keep their price.
+> show orders
+[FACADE] execute: show orders
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+  Order 1 | Анна | pending | items=1 | weight=0.4 | goods=2000.00 | Courier 500.00 | total=2500.00 | bonus=0.00 | region=Saint Petersburg
+      product 1 | Учебный телефон x2 | unit price 1000.00 | weight 0.4
+      reserved in warehouse 1: yes
+> confirm payment 1
+[FACADE] execute: confirm payment
+[DELIVERY] Courier get cost: order 1
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+[ORDER] status: pending -> paid
+[MANAGER] order 1: pending -> paid, turnover 2500.00, active 1
+[MEDIATOR] payment: order 1
+  Order 1 is paid.
+  Order 1 | Анна | paid | items=1 | weight=0.4 | goods=2000.00 | Courier 500.00 | total=2500.00 | bonus=0.00 | region=Saint Petersburg
+      product 1 | Учебный телефон x2 | unit price 1000.00 | weight 0.4
+      reserved in warehouse 1: yes
+> confirm payment 1
+[FACADE] execute: confirm payment
+  Error: Order 1 is already paid
+> show statistics
+[FACADE] execute: show statistics
+  Turnover: 2500.00 RUB (paid orders minus refunds of cancelled paid orders)
+  Customers: 1 (unique customers who created orders)
+  Orders: 1 | paid 1
+  Reserved units in warehouse 1: 2 (pending and paid orders, written off on shipping)
+    Анна: active orders 1 of 3 (not delivered and not cancelled)
+> ship order 1
+[FACADE] execute: ship order
+[DELIVERY] Courier available: yes
+[WAREHOUSE] find by id: found
+[ORDER] status: paid -> shipped
+[MANAGER] order 1: paid -> shipped, turnover 2500.00, active 1
+[WAREHOUSE] find by id: found
+[PRODUCT] write off 2: Учебный телефон
+[MEDIATOR] ship: order 1
+  Order 1 is shipped.
+  Order 1 | Анна | shipped | items=1 | weight=0.4 | goods=2000.00 | Courier 500.00 | total=2500.00 | bonus=0.00 | region=Saint Petersburg
+      product 1 | Учебный телефон x2 | unit price 1000.00 | weight 0.4
+      reserved in warehouse 1: no
+> confirm delivery 1
+[FACADE] execute: confirm delivery
+[ORDER] status: shipped -> delivered
+[MANAGER] order 1: shipped -> delivered, turnover 2500.00, active 0
+[MEDIATOR] delivered: order 1
+  Order 1 is delivered.
+  Order 1 | Анна | delivered | items=1 | weight=0.4 | goods=2000.00 | Courier 500.00 | total=2500.00 | bonus=0.00 | region=Saint Petersburg
+      product 1 | Учебный телефон x2 | unit price 1000.00 | weight 0.4
+      reserved in warehouse 1: no
+> show products
+[FACADE] execute: show products
+  Warehouse 1: 1 / 5 positions
+    Smartphone | id=1 | name=Учебный телефон | price=1500.00 | quantity=1 | reserved=0 | weight=0.2 | available=1
+> show statistics
+[FACADE] execute: show statistics
+  Turnover: 2500.00 RUB (paid orders minus refunds of cancelled paid orders)
+  Customers: 1 (unique customers who created orders)
+  Orders: 1 | delivered 1
+  Reserved units in warehouse 1: 0 (pending and paid orders, written off on shipping)
+    Анна: active orders 0 of 3 (not delivered and not cancelled)
+Scenario 3: cancel once and atomic multi-line order
+> add product laptop "Ноутбук" 60000 2 2.0
+[FACADE] execute: add product
+[FACTORY] create Laptop: Ноутбук
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Ноутбук
+[WAREHOUSE] find by id: found
+  Added product 1 to warehouse 1: Laptop | id=1 | name=Ноутбук | price=60000.00 | quantity=2 | reserved=0 | weight=2
+> add product bread Bread 50 1 0.5
+[FACADE] execute: add product
+[FACTORY] create Bread: Bread
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Bread
+[WAREHOUSE] find by id: found
+  Added product 2 to warehouse 1: Bread | id=2 | name=Bread | price=50.00 | quantity=1 | reserved=0 | weight=0.5
+> create order "Вера" "Moscow" 1:1 2:2 post
+[FACADE] execute: create order
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+  Error: Not enough product 2: available 1, requested 2
+> show products
+[FACADE] execute: show products
+  Warehouse 1: 2 / 5 positions
+    Laptop | id=1 | name=Ноутбук | price=60000.00 | quantity=2 | reserved=0 | weight=2 | available=2
+    Bread | id=2 | name=Bread | price=50.00 | quantity=1 | reserved=0 | weight=0.5 | available=1
+> create order "Вера" "Moscow" 1:1 2:1 post percent
+[FACADE] execute: create order
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+[ORDER] add item: Ноутбук
+[WAREHOUSE] find by id: found
+[ORDER] add item: Bread
+[DELIVERY] Post available: yes
+[DELIVERY] assign: Post
+[DISCOUNT] apply: Percent 10%
+[WAREHOUSE] find by id: found
+[PRODUCT] reserve 1: Ноутбук
+[WAREHOUSE] find by id: found
+[PRODUCT] reserve 1: Bread
+[MANAGER] create order: 1 for Вера
+[MEDIATOR] place order: 1 reserved 2 line(s)
+[DELIVERY] Post get cost: order 1
+[DELIVERY] Post available: yes
+[DELIVERY] Post cache: miss
+[DELIVERY] Post get cost: order 1
+[DELIVERY] Post available: yes
+[DELIVERY] Post cache: hit
+  Created order 1 (not paid)
+  Order 1 | Вера | pending | items=2 | weight=2.5 | goods=54045.00 | Post 200.00 | total=54245.00 | bonus=0.00 | region=Moscow | Percent 10%
+      product 1 | Ноутбук x1 | unit price 54000.00 | weight 2
+      product 2 | Bread x1 | unit price 45.00 | weight 0.5
+      reserved in warehouse 1: yes
+> confirm payment 1
+[FACADE] execute: confirm payment
+[DELIVERY] Post get cost: order 1
+[DELIVERY] Post available: yes
+[DELIVERY] Post cache: hit
+[ORDER] status: pending -> paid
+[MANAGER] order 1: pending -> paid, turnover 54245.00, active 1
+[MEDIATOR] payment: order 1
+  Order 1 is paid.
+  Order 1 | Вера | paid | items=2 | weight=2.5 | goods=54045.00 | Post 200.00 | total=54245.00 | bonus=0.00 | region=Moscow | Percent 10%
+      product 1 | Ноутбук x1 | unit price 54000.00 | weight 2
+      product 2 | Bread x1 | unit price 45.00 | weight 0.5
+      reserved in warehouse 1: yes
+> show statistics
+[FACADE] execute: show statistics
+  Turnover: 54245.00 RUB (paid orders minus refunds of cancelled paid orders)
+  Customers: 1 (unique customers who created orders)
+  Orders: 1 | paid 1
+  Reserved units in warehouse 1: 2 (pending and paid orders, written off on shipping)
+    Вера: active orders 1 of 3 (not delivered and not cancelled)
+> cancel order 1
+[FACADE] execute: cancel order
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+[ORDER] status: paid -> cancelled
+[MANAGER] order 1: paid -> cancelled, turnover 0.00, active 0
+[WAREHOUSE] find by id: found
+[PRODUCT] release 1: Ноутбук
+[WAREHOUSE] find by id: found
+[PRODUCT] release 1: Bread
+[MEDIATOR] cancel: order 1
+  Order 1 is cancelled.
+  Order 1 | Вера | cancelled | items=2 | weight=2.5 | goods=54045.00 | Post 200.00 | total=54245.00 | bonus=0.00 | region=Moscow | Percent 10%
+      product 1 | Ноутбук x1 | unit price 54000.00 | weight 2
+      product 2 | Bread x1 | unit price 45.00 | weight 0.5
+      reserved in warehouse 1: no
+> cancel order 1
+[FACADE] execute: cancel order
+  Error: Order 1 is cancelled, it cannot be cancelled
+> show products
+[FACADE] execute: show products
+  Warehouse 1: 2 / 5 positions
+    Laptop | id=1 | name=Ноутбук | price=60000.00 | quantity=2 | reserved=0 | weight=2 | available=2
+    Bread | id=2 | name=Bread | price=50.00 | quantity=1 | reserved=0 | weight=0.5 | available=1
+> show statistics
+[FACADE] execute: show statistics
+  Turnover: 0.00 RUB (paid orders minus refunds of cancelled paid orders)
+  Customers: 1 (unique customers who created orders)
+  Orders: 1 | cancelled 1
+  Reserved units in warehouse 1: 0 (pending and paid orders, written off on shipping)
+    Вера: active orders 0 of 3 (not delivered and not cancelled)
+Scenario 4: delivery availability through DeliveryProxy
+> add product jacket Jacket 4990 5 0.9
+[FACADE] execute: add product
+[FACTORY] create Jacket: Jacket
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Jacket
+[WAREHOUSE] find by id: found
+  Added product 1 to warehouse 1: Jacket | id=1 | name=Jacket | price=4990.00 | quantity=5 | reserved=0 | weight=0.9
+> create order "Глеб" "Vladivostok" 1:1 courier
+[FACADE] execute: create order
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+[ORDER] add item: Jacket
+[DELIVERY] Courier available: no service in Vladivostok
+  Error: Courier is not available for this order
+> create order "Глеб" "Vladivostok" 1:1 pickup gift
+[FACADE] execute: create order
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+[ORDER] add item: Jacket
+[DELIVERY] assign: Pickup
+[ORDER] add item: Mug
+[DISCOUNT] apply: Gift Mug
+[WAREHOUSE] find by id: found
+[PRODUCT] reserve 1: Jacket
+[MANAGER] create order: 1 for Глеб
+[MEDIATOR] place order: 1 reserved 1 line(s)
+  Created order 1 (not paid)
+  Order 1 | Глеб | pending | items=2 | weight=1.2 | goods=4990.00 | Pickup 0.00 | total=4990.00 | bonus=0.00 | region=Vladivostok | Gift Mug
+      product 1 | Jacket x1 | unit price 4990.00 | weight 0.9
+      product 1000000 | Mug x1 | unit price 0.00 | weight 0.3
+      reserved in warehouse 1: yes
+> create order "Глеб" "Moscow" 1:2 courier cashback
+[FACADE] execute: create order
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+[ORDER] add item: Jacket
+[DELIVERY] Courier available: yes
+[DELIVERY] assign: Courier
+[DISCOUNT] apply: Cashback 5%
+[WAREHOUSE] find by id: found
+[PRODUCT] reserve 2: Jacket
+[MANAGER] create order: 2 for Глеб
+[MEDIATOR] place order: 2 reserved 1 line(s)
+[DELIVERY] Courier get cost: order 2
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: miss
+[DELIVERY] Courier get cost: order 2
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+  Created order 2 (not paid)
+  Order 2 | Глеб | pending | items=1 | weight=1.8 | goods=9980.00 | Courier 500.00 | total=10480.00 | bonus=499.00 | region=Moscow | Cashback 5%
+      product 1 | Jacket x2 | unit price 4990.00 | weight 1.8
+      reserved in warehouse 1: yes
+> confirm payment 2
+[FACADE] execute: confirm payment
+[DELIVERY] Courier get cost: order 2
+[DELIVERY] Courier available: yes
+[DELIVERY] Courier cache: hit
+[ORDER] status: pending -> paid
+[MANAGER] order 2: pending -> paid, turnover 10480.00, active 2
+[MEDIATOR] payment: order 2
+  Order 2 is paid.
+  Order 2 | Глеб | paid | items=1 | weight=1.8 | goods=9980.00 | Courier 500.00 | total=10480.00 | bonus=499.00 | region=Moscow | Cashback 5%
+      product 1 | Jacket x2 | unit price 4990.00 | weight 1.8
+      reserved in warehouse 1: yes
+> close region Moscow
+[FACADE] execute: close region
+[DELIVERY] Courier region Moscow: closed
+[DELIVERY] Post region Moscow: closed
+  Region Moscow is closed for courier and post.
+> show settings
+[FACADE] execute: show settings
+  Currency: RUB, stored in kopecks, input like 1000.00
+  Weight: kg per unit
+  Warehouse 1 (orders): 1 / 5
+  Warehouse 2: 0 / 3
+  Active warehouse: 1
+  Active order limit per customer: 3
+  Product types: bread, jacket, laptop, milk, smartphone, tshirt
+  Delivery: courier 500.00 up to 20 kg, post 200.00 up to 10 kg, pickup 0.00
+  Courier and post regions: Saint Petersburg
+  Discounts: none, cashback, free, gift, percent (percent 10%, cashback 5%, free delivery, gift mug)
+  Logging: null, format text
+> ship order 2
+[FACADE] execute: ship order
+[DELIVERY] Courier available: no service in Moscow
+  Error: Delivery Courier is not available for order 2, order stays paid
+> open region Moscow
+[FACADE] execute: open region
+[DELIVERY] Courier region Moscow: served
+[DELIVERY] Post region Moscow: served
+  Region Moscow is served for courier and post.
+> ship order 2
+[FACADE] execute: ship order
+[DELIVERY] Courier available: yes
+[WAREHOUSE] find by id: found
+[ORDER] status: paid -> shipped
+[MANAGER] order 2: paid -> shipped, turnover 10480.00, active 2
+[WAREHOUSE] find by id: found
+[PRODUCT] write off 2: Jacket
+[MEDIATOR] ship: order 2
+  Order 2 is shipped.
+  Order 2 | Глеб | shipped | items=1 | weight=1.8 | goods=9980.00 | Courier 500.00 | total=10480.00 | bonus=499.00 | region=Moscow | Cashback 5%
+      product 1 | Jacket x2 | unit price 4990.00 | weight 1.8
+      reserved in warehouse 1: no
+Scenario 5: input errors and protected reservations
+> add product tshirt "Футболка" 1200 4 0.3
+[FACADE] execute: add product
+[FACTORY] create TShirt: Футболка
+[WAREHOUSE] find by id: not found
+[WAREHOUSE] add: Футболка
+[WAREHOUSE] find by id: found
+  Added product 1 to warehouse 1: TShirt | id=1 | name=Футболка | price=1200.00 | quantity=4 | reserved=0 | weight=0.3
+> create order "Дина" "Moscow" 1:3 pickup
+[FACADE] execute: create order
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: found
+[ORDER] add item: Футболка
+[DELIVERY] assign: Pickup
+[WAREHOUSE] find by id: found
+[PRODUCT] reserve 3: Футболка
+[MANAGER] create order: 1 for Дина
+[MEDIATOR] place order: 1 reserved 1 line(s)
+  Created order 1 (not paid)
+  Order 1 | Дина | pending | items=1 | weight=0.9 | goods=3600.00 | Pickup 0.00 | total=3600.00 | bonus=0.00 | region=Moscow
+      product 1 | Футболка x3 | unit price 1200.00 | weight 0.9
+      reserved in warehouse 1: yes
+> buy everything
+  Unknown command: buy everything. Type help
+> add product tshirt Shirt -5 4 0.3
+  Invalid arguments: '-5' is not a price in rubles. Usage: add product <type> "<name>" <price> <quantity> <weight>
+> set price 1 12.345
+  Invalid arguments: '12.345' is not a price in rubles. Usage: set price <id> <price>
+> create order "Дина" "Moscow" 1:x pickup
+  Invalid arguments: '1:x' is not <productId>:<quantity>. Usage: create order "<customer>" "<region>" <id>:<qty> [...] <courier|post|pickup> [discount]
+> ship order 99
+[FACADE] execute: ship order
+  Error: Order 99 not found
+> remove product 1
+[FACADE] execute: remove product
+  Error: Cannot remove product 1: 3 reserved by active orders
+> change stock 1 -2
+[FACADE] execute: change stock
+[WAREHOUSE] find by id: found
+  Error: Quantity cannot drop below reserved: available 1
+> transfer product 1
+[FACADE] execute: transfer product
+[WAREHOUSE] find by id: found
+[WAREHOUSE] find by id: not found
+  Error: Cannot transfer product 1: 3 reserved by active orders
+> create order "Дина" "Moscow" 1:2 drone
+[FACADE] execute: create order
+  Error: Unknown delivery: drone
+> show products
+[FACADE] execute: show products
+  Warehouse 1: 1 / 5 positions
+    TShirt | id=1 | name=Футболка | price=1200.00 | quantity=4 | reserved=3 | weight=0.3 | available=1
+> show orders
+[FACADE] execute: show orders
+  Order 1 | Дина | pending | items=1 | weight=0.9 | goods=3600.00 | Pickup 0.00 | total=3600.00 | bonus=0.00 | region=Moscow
+      product 1 | Футболка x3 | unit price 1200.00 | weight 0.9
+      reserved in warehouse 1: yes
+Product types in pool: 10
+Lab 4 scenario 1: console logger, text format
+> set_logger console
+  = Logger: console.
+> set_format text
+  = Log format: text.
+> add product smartphone Smartphone 100 2 0.2
+[2026-12-01 08:37:42] [INFO] [USER] add product smartphone Smartphone 100 2 0.2
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] warehouse Main: received 2 units of Smartphone, stock=2 | Smartphone | id=1 | name=Smartphone | price=100.00 | quantity=2 | reserved=0 | weight=0.2
+  = Added product 1 to warehouse 1: Smartphone | id=1 | name=Smartphone | price=100.00 | quantity=2 | reserved=0 | weight=0.2
+> create order "Анна" "Saint Petersburg" 1:1 courier
+[2026-12-01 08:37:42] [INFO] [USER] create order "Анна" "Saint Petersburg" 1:1 courier
+[2026-12-01 08:37:42] [INFO] [ORDER] Order #1 created, status pending | Order 1 | Анна | pending | items=1 | weight=0.2 | goods=100.00 | Courier 500.00 | total=600.00 | bonus=0.00
+  = Created order 1 (not paid)
+  = Order 1 | Анна | pending | items=1 | weight=0.2 | goods=100.00 | Courier 500.00 | total=600.00 | bonus=0.00 | region=Saint Petersburg
+  =     product 1 | Smartphone x1 | unit price 100.00 | weight 0.2
+  =     reserved in warehouse 1: yes
+Lab 4 scenario 2: file logger, JSON format
+> set_logger null
+  = Logger: null.
+> add product laptop Laptop 999.99 3 1.7
+  = Added product 1 to warehouse 1: Laptop | id=1 | name=Laptop | price=999.99 | quantity=3 | reserved=0 | weight=1.7
+> set_logger file lab4-demo-logs.json
+  = Logger: file lab4-demo-logs.json.
+> set_format json
+  = Log format: json.
+> change price 1 850
+  = Catalog price of product 1 is 850.00 RUB. Existing orders keep their price.
+> add product tshirt "Футболка C:\лето" 1200 4 0.3
+  = Added product 2 to warehouse 1: TShirt | id=2 | name=Футболка C:\лето | price=1200.00 | quantity=4 | reserved=0 | weight=0.3
+> set_logger console
+  = Logger: console.
+  open log files: 0
+  content of lab4-demo-logs.json:
+  file| {"timestamp":"2026-12-01T08:37:42","level":"INFO","source":"USER","message":"change price 1 850"}
+  file| {"timestamp":"2026-12-01T08:37:42","level":"INFO","source":"PRICE","message":"price change: Laptop (id 1) old=999.99 new=850.00 (user: admin)"}
+  file| {"timestamp":"2026-12-01T08:37:42","level":"INFO","source":"USER","message":"add product tshirt \"Футболка C:\\лето\" 1200 4 0.3"}
+  file| {"timestamp":"2026-12-01T08:37:42","level":"INFO","source":"WAREHOUSE","message":"warehouse Main: received 4 units of Футболка C:\\лето, stock=4 | TShirt | id=2 | name=Футболка C:\\лето | price=1200.00 | quantity=4 | reserved=0 | weight=0.3"}
+Lab 4 scenario 3: error logging, null logger and back
+> add product jacket Jacket 4990 5 0.9
+[2026-12-01 08:37:42] [INFO] [USER] add product jacket Jacket 4990 5 0.9
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] warehouse Main: received 5 units of Jacket, stock=5 | Jacket | id=1 | name=Jacket | price=4990.00 | quantity=5 | reserved=0 | weight=0.9
+  = Added product 1 to warehouse 1: Jacket | id=1 | name=Jacket | price=4990.00 | quantity=5 | reserved=0 | weight=0.9
+> create order "Глеб" "Moscow" 1:1 courier
+[2026-12-01 08:37:42] [INFO] [USER] create order "Глеб" "Moscow" 1:1 courier
+[2026-12-01 08:37:42] [INFO] [ORDER] Order #1 created, status pending | Order 1 | Глеб | pending | items=1 | weight=0.9 | goods=4990.00 | Courier 500.00 | total=5490.00 | bonus=0.00
+  = Created order 1 (not paid)
+  = Order 1 | Глеб | pending | items=1 | weight=0.9 | goods=4990.00 | Courier 500.00 | total=5490.00 | bonus=0.00 | region=Moscow
+  =     product 1 | Jacket x1 | unit price 4990.00 | weight 0.9
+  =     reserved in warehouse 1: yes
+> ship order 1
+[2026-12-01 08:37:42] [INFO] [USER] ship order 1
+[2026-12-01 08:37:42] [ERROR] [ERROR] ship order: Order 1 is pending, only paid can be shipped
+  = Error: Order 1 is pending, only paid can be shipped
+> set_logger null
+  = Logger: null.
+> cancel order 1
+  = Order 1 is cancelled.
+  = Order 1 | Глеб | cancelled | items=1 | weight=0.9 | goods=4990.00 | Courier 500.00 | total=5490.00 | bonus=0.00 | region=Moscow
+  =     product 1 | Jacket x1 | unit price 4990.00 | weight 0.9
+  =     reserved in warehouse 1: no
+> set_logger console
+  = Logger: console.
+> status
+[2026-12-01 08:37:42] [INFO] [USER] status
+  = Turnover: 0.00 RUB (paid orders minus refunds of cancelled paid orders)
+  = Customers: 1 (unique customers who created orders)
+  = Orders: 1 | cancelled 1
+  = Reserved units in warehouse 1: 0 (pending and paid orders, written off on shipping)
+  =   Глеб: active orders 0 of 3 (not delivered and not cancelled)
+Lab 4 scenario 4: switch format on the fly through the proxy
+> set_logger null
+  = Logger: null.
+> add product smartphone Smartphone 1000 1 0.2
+  = Added product 1 to warehouse 1: Smartphone | id=1 | name=Smartphone | price=1000.00 | quantity=1 | reserved=0 | weight=0.2
+> add product milk Milk 89.90 10 1
+  = Added product 2 to warehouse 1: Milk | id=2 | name=Milk | price=89.90 | quantity=10 | reserved=0 | weight=1
+> add product tshirt TShirt 1200 25 0.3
+  = Added product 3 to warehouse 1: TShirt | id=3 | name=TShirt | price=1200.00 | quantity=25 | reserved=0 | weight=0.3
+> set_logger console
+  = Logger: console.
+> set_format csv
+  = Log format: csv.
+> show warehouse
+2026-12-01 08:37:42;INFO;USER;show warehouse
+2026-12-01 08:37:42;INFO;WAREHOUSE;Warehouse Main: 3/5 positions | Stock: Smartphone=1, Milk=10, TShirt=25
+  = Warehouse Main: 3/5 positions | Stock: Smartphone=1, Milk=10, TShirt=25
+> set_format text
+  = Log format: text.
+> show warehouse
+[2026-12-01 08:37:42] [INFO] [USER] show warehouse
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] Warehouse Main: 3/5 positions | Stock: Smartphone=1, Milk=10, TShirt=25
+  = Warehouse Main: 3/5 positions | Stock: Smartphone=1, Milk=10, TShirt=25
+Lab 4 scenario 5: all categories, errors and limits
+> add product milk Milk 89.90 3 1
+[2026-12-01 08:37:42] [INFO] [USER] add product milk Milk 89.90 3 1
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] warehouse Main: received 3 units of Milk, stock=3 | Milk | id=1 | name=Milk | price=89.90 | quantity=3 | reserved=0 | weight=1
+  = Added product 1 to warehouse 1: Milk | id=1 | name=Milk | price=89.90 | quantity=3 | reserved=0 | weight=1
+> change stock 1 7
+[2026-12-01 08:37:42] [INFO] [USER] change stock 1 7
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] warehouse Main: received 7 units of Milk, stock=10
+  = Updated: Milk | id=1 | name=Milk | price=89.90 | quantity=10 | reserved=0 | weight=1
+> set price 1 95
+[2026-12-01 08:37:42] [INFO] [USER] set price 1 95
+[2026-12-01 08:37:42] [INFO] [PRICE] price change: Milk (id 1) old=89.90 new=95.00 (user: admin)
+  = Catalog price of product 1 is 95.00 RUB. Existing orders keep their price.
+> create order "Дина" "Moscow" 1:4 post
+[2026-12-01 08:37:42] [INFO] [USER] create order "Дина" "Moscow" 1:4 post
+[2026-12-01 08:37:42] [INFO] [ORDER] Order #1 created, status pending | Order 1 | Дина | pending | items=1 | weight=4 | goods=380.00 | Post 200.00 | total=580.00 | bonus=0.00
+  = Created order 1 (not paid)
+  = Order 1 | Дина | pending | items=1 | weight=4 | goods=380.00 | Post 200.00 | total=580.00 | bonus=0.00 | region=Moscow
+  =     product 1 | Milk x4 | unit price 95.00 | weight 4
+  =     reserved in warehouse 1: yes
+> create order "Ирина" "Moscow" 1:20 post
+[2026-12-01 08:37:42] [INFO] [USER] create order "Ирина" "Moscow" 1:20 post
+[2026-12-01 08:37:42] [ERROR] [ERROR] create order: Not enough product 1: available 6, requested 20
+  = Error: Not enough product 1: available 6, requested 20
+> create order "Дина" "Moscow" 1:1 post
+[2026-12-01 08:37:42] [INFO] [USER] create order "Дина" "Moscow" 1:1 post
+[2026-12-01 08:37:42] [ERROR] [ERROR] create order: Active order limit reached for Дина
+  = Error: Active order limit reached for Дина
+> confirm payment 1
+[2026-12-01 08:37:42] [INFO] [USER] confirm payment 1
+[2026-12-01 08:37:42] [INFO] [ORDER] order #1: status changed pending -> paid, paid 580.00
+  = Order 1 is paid.
+  = Order 1 | Дина | paid | items=1 | weight=4 | goods=380.00 | Post 200.00 | total=580.00 | bonus=0.00 | region=Moscow
+  =     product 1 | Milk x4 | unit price 95.00 | weight 4
+  =     reserved in warehouse 1: yes
+> close region Moscow
+[2026-12-01 08:37:42] [INFO] [USER] close region Moscow
+  = Region Moscow is closed for courier and post.
+> ship order 1
+[2026-12-01 08:37:42] [INFO] [USER] ship order 1
+[2026-12-01 08:37:42] [ERROR] [ERROR] ship order: Delivery Post is not available for order 1, order stays paid
+  = Error: Delivery Post is not available for order 1, order stays paid
+> open region Moscow
+[2026-12-01 08:37:42] [INFO] [USER] open region Moscow
+  = Region Moscow is served for courier and post.
+> ship order 1
+[2026-12-01 08:37:42] [INFO] [USER] ship order 1
+[2026-12-01 08:37:42] [INFO] [ORDER] order #1: status changed paid -> shipped, shipped via Post
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] warehouse Main: shipped 4 units of Milk for order #1, stock=6
+  = Order 1 is shipped.
+  = Order 1 | Дина | shipped | items=1 | weight=4 | goods=380.00 | Post 200.00 | total=580.00 | bonus=0.00 | region=Moscow
+  =     product 1 | Milk x4 | unit price 95.00 | weight 4
+  =     reserved in warehouse 1: no
+> add product bread Bread 50 4 0.5
+[2026-12-01 08:37:42] [INFO] [USER] add product bread Bread 50 4 0.5
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] warehouse Main: received 4 units of Bread, stock=4 | Bread | id=2 | name=Bread | price=50.00 | quantity=4 | reserved=0 | weight=0.5
+  = Added product 2 to warehouse 1: Bread | id=2 | name=Bread | price=50.00 | quantity=4 | reserved=0 | weight=0.5
+> transfer product 2
+[2026-12-01 08:37:42] [INFO] [USER] transfer product 2
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] warehouse Main: moved 4 units of Bread to Secondary
+  = Transferred product 2 from warehouse 1 to warehouse 2.
+> change stock 1 -2
+[2026-12-01 08:37:42] [INFO] [USER] change stock 1 -2
+[2026-12-01 08:37:42] [INFO] [WAREHOUSE] warehouse Main: written off 2 units of Milk, stock=4
+  = Updated: Milk | id=1 | name=Milk | price=95.00 | quantity=4 | reserved=0 | weight=1
+> change stock 1 -100
+[2026-12-01 08:37:42] [INFO] [USER] change stock 1 -100
+[2026-12-01 08:37:42] [ERROR] [ERROR] change stock: Quantity cannot drop below reserved: available 4
+  = Error: Quantity cannot drop below reserved: available 4
+> set_format xml
+[2026-12-01 08:37:42] [INFO] [USER] set_format xml
+[2026-12-01 08:37:42] [ERROR] [ERROR] input: Invalid arguments: 'xml' is not a log format. Usage: set_format <text|json|csv>
+  = Invalid arguments: 'xml' is not a log format. Usage: set_format <text|json|csv>
+> set_logger file "/no/such/dir/shop.log"
+[2026-12-01 08:37:42] [ERROR] [ERROR] set_logger: Cannot open log file: /no/such/dir/shop.log
+  = Error: Cannot open log file: /no/such/dir/shop.log
+> show settings
+[2026-12-01 08:37:42] [INFO] [USER] show settings
+  = Currency: RUB, stored in kopecks, input like 1000.00
+  = Weight: kg per unit
+  = Warehouse 1 (orders): 1 / 5
+  = Warehouse 2: 1 / 3
+  = Active warehouse: 1
+  = Active order limit per customer: 1
+  = Product types: bread, jacket, laptop, milk, smartphone, tshirt
+  = Delivery: courier 500.00 up to 20 kg, post 200.00 up to 10 kg, pickup 0.00
+  = Courier and post regions: Saint Petersburg, Moscow
+  = Discounts: none, cashback, free, gift, percent (percent 10%, cashback 5%, free delivery, gift mug)
+  = Logging: console, format text

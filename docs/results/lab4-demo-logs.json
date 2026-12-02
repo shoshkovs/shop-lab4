@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-01T08:37:42","level":"INFO","source":"USER","message":"change price 1 850"}
+{"timestamp":"2026-12-01T08:37:42","level":"INFO","source":"PRICE","message":"price change: Laptop (id 1) old=999.99 new=850.00 (user: admin)"}
+{"timestamp":"2026-12-01T08:37:42","level":"INFO","source":"USER","message":"add product tshirt \"Футболка C:\\лето\" 1200 4 0.3"}
+{"timestamp":"2026-12-01T08:37:42","level":"INFO","source":"WAREHOUSE","message":"warehouse Main: received 4 units of Футболка C:\\лето, stock=4 | TShirt | id=2 | name=Футболка C:\\лето | price=1200.00 | quantity=4 | reserved=0 | weight=0.3"}

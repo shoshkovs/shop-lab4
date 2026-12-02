@@ -1,0 +1,12 @@
+/build/
+/build-*/
+.DS_Store
+*.user
+*.suo
+*.dSYM/
+.idea/
+.vscode/
+/lab4-*.json
+/lab4-*.log
+/_to_delete/
+/shop-lab4.zip
